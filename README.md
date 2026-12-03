@@ -1,17 +1,9 @@
-# Dewashish Tiwari — academic portfolio
+# Dewashish Tiwari — academic website
 
-Public academic website for [Dewashish Tiwari](https://dewashishtiwari.github.io), an atmospheric scientist working across air pollution, climate extremes, environmental health, and socioeconomic vulnerability.
+Static HTML and CSS website at https://dewashishtiwari.github.io/.
 
-## Pages
+The pages are Home, About, CV, Projects and Research. The layout is inspired by the Centrarium-style academic website of Libby H. Koolik; this implementation uses original HTML and CSS and Dewashish's own research content.
 
-- Home
-- About
-- Research
-- Projects
-- Public CV
+To edit the site, update the corresponding HTML files. Shared styling is in `assets/site.css`. No JavaScript or build step is required.
 
-The site is a dependency-free static build for GitHub Pages. Its design is intentionally restrained and content-led, with responsive layouts and keyboard-accessible navigation.
-
-## Privacy
-
-The public CV intentionally excludes phone numbers, residential information, and referee contact details. A complete CV is available directly from Dewashish on request.
+The public CV omits personal telephone numbers and referee contact details.
