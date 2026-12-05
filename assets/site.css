@@ -18,3 +18,44 @@ body{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.65
 @media(max-width:760px){.academic-home{grid-template-columns:165px minmax(0,1fr);gap:30px}.home-bio h1{font-size:37px}.cv-layout{grid-template-columns:1fr;gap:20px}.contents-nav{position:static;border-right:0;border-bottom:1px solid var(--rule);padding:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 15px}.contents-nav p{width:100%;margin-bottom:2px}.contents-nav a{margin-bottom:6px}.site-header nav{gap:18px}.site-header nav a{padding:10px 0 12px}.content,.home .content{padding-top:35px}}
 @media(max-width:530px){.academic-home{grid-template-columns:1fr;gap:24px}.home-profile{display:flex;gap:19px;align-items:center}.home-profile .portrait{width:125px;flex:0 0 125px;margin:0}.home-profile .contact{font-size:14px}.home-profile .contact a{margin:1px 0}.home-bio h1{font-size:36px}.home-bio .position{font-size:14px}.home-papers li{grid-template-columns:45px 1fr;gap:10px}.cv-record .methods{grid-template-columns:1fr}}
 @media print{.contents-nav,.page-index,.home-profile .contact{display:none}.cv-layout,.academic-home{display:block}.cv-record h2{break-after:avoid}.home-profile .portrait{width:120px}}
+
+/* A simple personal academic site: spacious typography and document-like pages. */
+:root{--ink:#252525;--navy:#252525;--link:#175d82;--muted:#626262;--rule:#d9d9d9;--warm:#f5f5f5;--accent:#175d82;--max:1120px}
+body{font:16px/1.75 Arial,"Helvetica Neue",sans-serif}
+.site-header{background:#fff;border-bottom:1px solid #ddd}
+.header-inner{min-height:70px}
+.site-name{font:400 23px/1.3 Arial,sans-serif;color:#252525}
+.site-header nav a{font-size:15px}
+h1,h2,h3{font-family:Arial,"Helvetica Neue",sans-serif;letter-spacing:0}
+h1{font-size:38px;font-weight:400;line-height:1.25;margin-bottom:30px}
+h2{font-size:24px;line-height:1.35;font-weight:600}
+h3{font-size:17px;font-weight:600}
+.home .content{max-width:970px;padding-top:48px;padding-bottom:45px}
+.intro-heading{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:center;gap:56px;padding-bottom:34px;border-bottom:1px solid var(--rule)}
+.intro-photo{margin:0}.intro-photo img{display:block;width:240px;height:auto;aspect-ratio:1;object-fit:cover}
+.intro-name h1{font-size:46px;margin:0 0 19px;font-weight:400}
+.intro-name p{font-size:20px;line-height:1.55;margin:0 0 12px;color:#444}
+.biography{padding-top:30px;font-size:17px;line-height:1.8}.biography p{margin:0 0 20px}
+.updated-note{font-size:14px;color:var(--muted);margin-top:28px!important}
+.research-page .content{max-width:1050px}
+.interests{margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.interests h2{font-size:22px;margin-bottom:12px}
+.interests ul{margin-bottom:20px}
+.paper-section{padding:32px 0 36px}
+.paper-section h2{font-size:25px;font-weight:600;line-height:1.35;margin-bottom:12px}
+.publication-detail{font-size:15px;color:#555;line-height:1.75;margin-bottom:22px}
+.paper-figures{margin:22px 0 8px;gap:30px}
+.research-text{max-width:none;margin-top:20px}
+.research-text p{margin-bottom:14px}
+.cv-layout{display:block}.contents-nav{position:static;display:flex;flex-wrap:wrap;gap:7px 18px;padding:0 0 17px;border-right:0;border-bottom:1px solid var(--rule);margin-bottom:25px}
+.contents-nav p{width:100%;margin:0}.contents-nav a{margin:0;font-size:14px}
+.cv-record .methods dd{font:16px/1.7 Arial,sans-serif}
+.cv-record #expertise{color:var(--ink);border-top:1px solid var(--rule)}
+.footer{background:#f5f5f5;border-top:1px solid #ddd;color:#333}
+.footer>div{font:14px/1.7 Arial,sans-serif;max-width:1050px;padding:25px 0 28px}
+.footer h2{font-size:18px;margin:0 0 10px;font-weight:600}
+.footer p{margin:0 0 9px}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 23px}
+@media(max-width:760px){.intro-heading{grid-template-columns:185px minmax(0,1fr);gap:30px}.intro-photo img{width:185px}.intro-name h1{font-size:36px}.intro-name p{font-size:17px}.home .content{padding-top:33px}.site-header nav{gap:15px}}
+@media(max-width:530px){.intro-heading{grid-template-columns:1fr;gap:19px;padding-bottom:22px}.intro-photo img{width:160px}.intro-name h1{font-size:35px;margin-bottom:11px}.intro-name p{font-size:16px;margin-bottom:7px}.biography{font-size:16px;padding-top:23px}.paper-figures{gap:18px}.paper-section h2{font-size:22px}.footer>div{padding:22px 0}}
+@media print{.footer,.contents-nav{display:none}.intro-heading{display:block}.intro-photo img{width:100px}}
