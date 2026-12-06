@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heatwave frequency, duration and cumulative intensity in Python | Dewashish Tiwari</title><meta name="description" content="A daily percentile-threshold heatwave detection example with consecutive-day events, frequency, duration, intensity and missing-data safeguards."><link rel="canonical" href="https://dewashishtiwari.github.io/resources/heatwave-detection-python/"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Dewashish Tiwari"><meta property="og:title" content="Heatwave frequency, duration and cumulative intensity in Python"><meta property="og:description" content="A daily percentile-threshold heatwave detection example with consecutive-day events, frequency, duration, intensity and missing-data safeguards."><meta property="og:url" content="https://dewashishtiwari.github.io/resources/heatwave-detection-python/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Heatwave frequency, duration and cumulative intensity in Python","description":"A daily percentile-threshold heatwave detection example with consecutive-day events, frequency, duration, intensity and missing-data safeguards.","url":"https://dewashishtiwari.github.io/resources/heatwave-detection-python/","isPartOf":{"@type":"WebSite","@id":"https://dewashishtiwari.github.io/#website","name":"Dewashish Tiwari"},"inLanguage":"en"}</script><link rel="stylesheet" href="/assets/site.css?v=20261205archive"><style>.resource-content{max-width:900px;margin-inline:auto}.resource-content pre{overflow:auto;padding:1rem;border:1px solid #c7ced6;background:#f5f7f9;color:#17212b;line-height:1.55;font-size:.9rem;tab-size:4}.resource-content code{font-family:ui-monospace,monospace}.resource-content h2{margin-top:1.7rem}.resource-content .paper-section{padding:1.2rem;margin-block:1.1rem}.resource-content .breadcrumb{font-size:.9rem;margin-bottom:1.2rem}.resource-content img{max-width:100%;height:auto}</style></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-name" href="/">Dewashish's webpage</a><nav aria-label="Main navigation"><a href="/"><span>Homepage</span></a><a href="/cv/"><span>CV</span></a><a href="/research/"><span>Research</span></a><a href="/publications/"><span>Publications</span></a><a href="/resources/"><span>Resources</span></a><a href="/miscellaneous/"><span>Miscellaneous</span></a></nav></div></header><main id="main" class="content resource-content"><p class="breadcrumb"><a href="/">Homepage</a> / <a href="/resources/">Resources</a> / Heatwave frequency, duration and cumulative intensity in Python</p><h1 class="page-title">Heatwave frequency, duration and cumulative intensity in Python</h1><p class="publication-detail">Scientific computing guide · Educational example, not a peer-reviewed method or archived research workflow.</p><p>A percentile-based heatwave definition compares daily temperature against a fixed historical reference climatology. This example uses at least three consecutive days strictly above a supplied daily threshold. Definitions differ across studies; report the reference period, percentile, calendar window, minimum duration and temperature variable explicitly.</p><h2>Event detection</h2><pre><code>import numpy as np
+import pandas as pd
+
+def heatwave_metrics(t, threshold, min_days=3):
+    &quot;&quot;&quot;One season, one grid cell. t and threshold are aligned Series.&quot;&quot;&quot;
+    if not isinstance(t.index, pd.DatetimeIndex):
+        raise TypeError(&quot;Use a DatetimeIndex.&quot;)
+    if not t.index.is_unique or not t.index.is_monotonic_increasing:
+        raise ValueError(&quot;Dates must be unique and sorted.&quot;)
+    if min_days &lt; 1:
+        raise ValueError(&quot;min_days must be positive.&quot;)
+    if not t.index.equals(threshold.index):
+        raise ValueError(&quot;Align daily temperatures and thresholds first.&quot;)
+    if len(t) == 0:
+        raise ValueError(&quot;Empty season.&quot;)
+    if not t.index.equals(pd.date_range(t.index[0], t.index[-1], freq=&quot;D&quot;)):
+        raise ValueError(&quot;Supply a complete daily index; retain missing values.&quot;)
+    if not (np.isfinite(t).all() and np.isfinite(threshold).all()):
+        return dict(events=np.nan, HWF=np.nan, HWD=np.nan, CH=np.nan)
+    exceed = (t &gt; threshold).to_numpy()
+    edges = np.flatnonzero(np.diff(np.r_[False, exceed, False]))
+    runs = [(a, b) for a, b in zip(edges[::2], edges[1::2])
+            if b - a &gt;= min_days]
+    excess = (t - threshold).to_numpy()
+    return dict(events=len(runs),
+                HWF=sum(b - a for a, b in runs),
+                HWD=max((b - a for a, b in runs), default=0),
+                CH=sum(excess[a:b].sum() for a, b in runs))
+
+dates = pd.date_range(&quot;2001-05-01&quot;, periods=8)
+t = pd.Series([39, 42, 43, 41, 38, 42, 43, 38], index=dates)
+q90 = pd.Series(40., index=dates)
+print(heatwave_metrics(t, q90))
+# events=1, HWF=3, HWD=3, CH=6 °C days</code></pre><h2>What the metrics mean</h2><p>HWF is the total number of qualifying heatwave days; HWD is the maximum event length; CH is cumulative temperature excess above the threshold across qualifying events, in °C days. The number of events is reported separately. A season without events returns zero; missing inputs return missing metrics, not zero.</p><h2>Application to gridded climate data</h2><p>Construct a daily percentile climatology independently for each grid cell using a declared baseline, for example 1981–2010, with a moving calendar-day window if appropriate. Handle leap days consistently. Apply the detector to each cell and each continuous season. Include dates just outside the season if boundary-crossing events should count, and document how they are allocated. Dry and humid extremes should use separate temperature variables and reference thresholds.</p><h2>Further reading</h2><p>Perkins, S. E. &amp; Alexander, L. V. (2013). On the measurement of heat waves. <a href="https://doi.org/10.1175/JCLI-D-12-00383.1">Journal of Climate</a>. This teaching example uses its own stated event and cumulative-intensity definitions.</p><p>Related study: <a href="/research/compound-heat-pm25-india/">Compound heat and PM₂.₅ risk in India</a>.</p><p><a href="/resources/">All scientific computing guides</a></p></main><footer class="footer"><div><p class="footer-updated">Updated December 2026.</p><p class="footer-links"><a href="mailto:dewashishtiwari07@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=yhNojn8AAAAJ">Google Scholar</a><a href="https://github.com/Dewashishtiwari">GitHub</a><a href="https://www.linkedin.com/in/dewashish-tiwari-4903a4145/">LinkedIn</a></p></div></footer></body></html>
